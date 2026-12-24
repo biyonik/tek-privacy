@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://biyonik.github.io/tek-privacy/'
-ISSUES = 'https://github.com/biyonik/tek-privacy/issues'
+DEVELOPER = 'Ahmet ALTUN'
+EMAIL = 'ahmet.altun60@gmail.com'
 UPDATED = {'tr': '24 Aralık 2026', 'en': '24 December 2026'}
 
 KINDS = [(1, '#ffdf9a'), (4, '#ffd3cd'), (3, '#ffcbc6'), (8, '#dccfff'), (9, '#cdeffa')]
@@ -134,7 +135,7 @@ def home(t):
 <section class="cream band"><div class="wrap"><div class="head"><h2>{t['calm_h']}</h2></div><div class="calm">{calm}</div></div></section>
 <section class="band"><div class="wrap trust"><div><h2>{t['ads_h']}</h2><ul>{ads}</ul></div><div><h2>{t['priv_h']}</h2><ul>{priv}</ul><a class="link" href="{t['privacy']}">{t['priv_link']}</a></div></div></section>
 </main>
-<footer><div class="wrap">{logo('./')}<a href="{t['privacy']}">{t['nav_privacy']}</a><a href="{ISSUES}">{t['contact']}</a><a href="{t['other_href']}" lang="{t['other']}">{t['other_name']}</a><p>{t['note']} {t['licence']}</p></div></footer>
+<footer><div class="wrap">{logo('./')}<a href="{t['privacy']}">{t['nav_privacy']}</a><a href="mailto:{EMAIL}">{t['contact']}</a><a href="{t['other_href']}" lang="{t['other']}">{t['other_name']}</a><p>{t['note']} {t['licence']}</p></div></footer>
 <script src="{a}boards.js"></script><script src="{a}board.js"></script>
 </body>
 </html>
@@ -143,7 +144,7 @@ def home(t):
 
 POLICY = dict(
     tr=dict(
-        id='tr', h='Gizlilik politikası', meta=f'Yürürlük tarihi: {UPDATED["tr"]}. Uygulama: TEK (com.ahmetaltun.tek). Geliştirici: GitHub’da biyonik.',
+        id='tr', h='Gizlilik politikası', meta=f'Yürürlük tarihi: {UPDATED["tr"]}. Uygulama: TEK (com.ahmetaltun.tek). Geliştirici: {DEVELOPER}.',
         sums=[('Cihazında kalır', 'İlerlemen, ayarların, günlük sonuçların ve istatistiklerin.'), ('Google işler', 'Reklam göstermek için bazı cihaz verileri ve satın alma ödemesi.'), ('Bize gelmez', 'Hesabımız ve sunucumuz yok, oyun verini görmeyiz.')],
         body=f'''<p>TEK hesap istemez ve oyun verini bize göndermez. Uygulamada reklam vardır ve reklamları sunan Google bazı cihaz verilerini işler.</p>
 <h3>Cihazında kalan veriler</h3><p>Ayarlar, kampanya ilerlemesi, günlük sonuçlar, istatistikler ve satın alma durumunun önbelleği cihazında saklanır. Bize ait bir sunucu yoktur. Android’in kendi yedekleme özelliği açıksa bu veriler senin Google hesabındaki yedeğe girebilir. Bu yedeğe erişimimiz yoktur.</p>
@@ -157,9 +158,9 @@ POLICY = dict(
 <h3>Çocuklar</h3><p>TEK 13 yaş ve üzeri için hazırlanmıştır, çocuklara yönelik değildir.</p>
 <h3>Bu web sitesi</h3><p>Bu sitede çerez, izleyici ve üçüncü taraf betiği yoktur. Site GitHub Pages üzerinde barındırılır. GitHub, güvenlik amacıyla ziyaretçilerin IP adresini kaydedebilir: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a></p>
 <h3>Değişiklikler</h3><p>Politika değişirse bu sayfa ve yürürlük tarihi güncellenir. Eski sürümler sitenin GitHub deposunda görülebilir.</p>
-<h3>İletişim</h3><p>Gizlilikle ilgili soruların için: <a href="{ISSUES}">github.com/biyonik/tek-privacy/issues</a>. Burası herkese açıktır, lütfen kişisel bilgi yazma.</p>'''),
+<h3>İletişim</h3><p>Gizlilikle ilgili soruların için: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'''),
     en=dict(
-        id='en', h='Privacy policy', meta=f'Effective date: {UPDATED["en"]}. App: TEK (com.ahmetaltun.tek). Developer: biyonik on GitHub.',
+        id='en', h='Privacy policy', meta=f'Effective date: {UPDATED["en"]}. App: TEK (com.ahmetaltun.tek). Developer: {DEVELOPER}.',
         sums=[('Stays on your device', 'Your progress, settings, daily results and statistics.'), ('Processed by Google', 'Some device data to show ads, and the payment for a purchase.'), ('Never reaches us', 'We have no accounts and no server, so we cannot see your game data.')],
         body=f'''<p>TEK needs no account and does not send your game data to us. The app shows ads, and Google, which serves them, processes some device data.</p>
 <h3>Data on your device</h3><p>Settings, campaign progress, daily results, statistics and a cached purchase status are stored on the device. We run no server. If Android backup is on, this data may be part of the backup in your own Google account. We have no access to it.</p>
@@ -173,7 +174,7 @@ POLICY = dict(
 <h3>Children</h3><p>TEK is made for people aged 13 and over and is not directed at children.</p>
 <h3>This website</h3><p>This site has no cookies, trackers or third-party scripts. It is hosted on GitHub Pages. GitHub may log visitors’ IP addresses for security purposes: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></p>
 <h3>Changes</h3><p>We update this page and the effective date when the policy changes. Earlier versions can be seen in the GitHub repository of this site.</p>
-<h3>Contact</h3><p>For privacy questions: <a href="{ISSUES}">github.com/biyonik/tek-privacy/issues</a>. That page is public, so please do not post personal information.</p>'''),
+<h3>Contact</h3><p>For privacy questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'''),
 )
 
 
@@ -188,7 +189,7 @@ def privacy():
 <header><div class="wrap top">{logo('../')}<a href="../">{TR['home']}</a><a href="../en/" lang="en">Home (English)</a></div>
 <div class="wrap" style="padding-block:20px 56px"><h1>Oyun verin sende kalır</h1><p class="meta" lang="en">Your game data stays with you.</p><nav class="tabs" aria-label="Dil / Language"><a href="#tr">Türkçe</a><a href="#en" lang="en">English</a></nav></div></header>
 <main>{part(POLICY['tr'], 'cream')}{part(POLICY['en'], 'en')}</main>
-<footer><div class="wrap">{logo('../')}<a href="../">{TR['home']}</a><a href="../en/" lang="en">Home</a><a href="{ISSUES}">{TR['contact']} / Contact</a></div></footer>
+<footer><div class="wrap">{logo('../')}<a href="../">{TR['home']}</a><a href="../en/" lang="en">Home</a><a href="mailto:{EMAIL}">{TR['contact']} / Contact</a></div></footer>
 </body>
 </html>
 '''
