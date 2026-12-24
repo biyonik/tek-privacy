@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://biyonik.github.io/tek-privacy/sitemap.xml
